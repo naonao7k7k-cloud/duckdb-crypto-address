@@ -1,0 +1,30 @@
+# name: test/sql/crypto_address.test
+# description: test crypto_address extension
+# group: [sql]
+
+require crypto_address
+
+query I
+SELECT crypto_address_valid('eth', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045');
+----
+true
+
+query I
+SELECT crypto_address_valid('btc', 'bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq');
+----
+true
+
+query I
+SELECT crypto_address_valid('trx', 'not_a_tron_address');
+----
+false
+
+query I
+SELECT crypto_memo_required('xrp');
+----
+true
+
+query I
+SELECT crypto_memo_required('eth');
+----
+false
